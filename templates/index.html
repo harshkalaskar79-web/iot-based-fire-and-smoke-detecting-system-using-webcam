@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fire & Smoke Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">🔥</span><div><strong>FireWatch AI</strong><small>Real-time fire & smoke monitoring</small></div></div>
+    <div class="status-pill"><span id="statusDot" class="dot"></span><span id="modelStatus">Checking model…</span></div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">LIVE MONITORING</p><h1>Fire & Smoke Detection</h1><p class="sub">Monitor your camera feed and view AI detections in real time.</p></div>
+      <div class="mode">Laptop webcam <span>●</span></div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel video-panel">
+        <div class="panel-head"><div><h2>Camera feed</h2><p>Allow camera access when prompted</p></div><span id="cameraBadge" class="tag">Camera off</span></div>
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+          <div id="videoPlaceholder" class="placeholder"><div class="camera-symbol">◉</div><b>Camera is not running</b><span>Start the camera to begin monitoring.</span></div>
+          <div id="liveLabel" class="live-label"><span></span> LIVE</div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Start camera</button>
+          <button id="stopBtn" class="secondary" disabled>Stop</button>
+          <label class="toggle"><input id="soundToggle" type="checkbox" checked><span class="toggle-ui"></span> Alert sound</label>
+        </div>
+        <p id="notice" class="notice">Starting the camera does not begin detection until a trained model is configured.</p>
+      </article>
+
+      <aside class="panel side-panel">
+        <div class="panel-head"><div><h2>Detection summary</h2><p>Current camera frame</p></div></div>
+        <div id="alertCard" class="alert-card neutral"><span class="alert-icon">✓</span><div><strong id="alertTitle">No active alert</strong><small id="alertText">Waiting for camera and model.</small></div></div>
+        <div class="metric-grid">
+          <div class="metric"><span>Fire detections</span><strong id="fireCount">0</strong></div>
+          <div class="metric"><span>Smoke detections</span><strong id="smokeCount">0</strong></div>
+        </div>
+        <div class="history-head"><h3>Recent detections</h3><button id="clearBtn" class="text-button">Clear</button></div>
+        <ul id="history" class="history"><li class="empty">No detections recorded.</li></ul>
+      </aside>
+    </section>
+
+    <section id="setupNotice" class="setup-notice">
+      <div class="setup-icon">ⓘ</div>
+      <div><strong>Model setup required for real detection</strong><p>Place your trained YOLO fire/smoke weights at <code>models/best.pt</code>, then restart the server. Until then, the camera preview works but AI detection is disabled.</p></div>
+    </section>
+    <p class="disclaimer">Prototype only. Do not use this website as a certified fire alarm or for life-safety decisions.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
